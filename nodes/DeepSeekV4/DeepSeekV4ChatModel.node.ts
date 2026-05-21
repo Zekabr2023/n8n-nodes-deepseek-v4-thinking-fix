@@ -112,9 +112,9 @@ export class DeepSeekV4ChatModel implements INodeType {
 		const apiKey = credentials.apiKey as string;
 		const baseUrl = ((credentials.baseUrl as string) || 'https://api.deepseek.com').replace(/\/$/, '');
 
-		// Usa o mesmo path que o n8n usa internamente (@langchain/openai v1.x)
+		// Resolve @langchain/openai from n8n's module tree at runtime
 		// eslint-disable-next-line @typescript-eslint/no-var-requires
-		const { ChatOpenAI } = require('/usr/local/lib/node_modules/n8n/node_modules/@langchain/openai');
+		const { ChatOpenAI } = require('@langchain/openai');
 
 		class DeepSeekV4Wrapper extends ChatOpenAI {
 			// @ts-ignore
@@ -165,8 +165,9 @@ export class DeepSeekV4ChatModel implements INodeType {
 			}
 		}
 
+		// Resolve n8n AI utilities from n8n's module tree at runtime
 		// eslint-disable-next-line @typescript-eslint/no-var-requires
-		const { N8nLlmTracing, makeN8nLlmFailedAttemptHandler } = require('/usr/local/lib/node_modules/n8n/node_modules/@n8n/ai-utilities');
+		const { N8nLlmTracing, makeN8nLlmFailedAttemptHandler } = require('@n8n/ai-utilities');
 
 		const modelKwargs: Record<string, unknown> = {
 			thinking: { type: isThinkingEnabled ? 'enabled' : 'disabled' },
